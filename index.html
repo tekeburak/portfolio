@@ -1,109 +1,150 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Burak Teke — Portfolio</title>
+  <title>Burak Teke — Software Engineer</title>
   <meta charset="utf-8">
 
-  <!-- Render-blocking: synchronous CSS in <head>, no preload, no media split -->
+  <!-- Render-blocking: four synchronous stylesheets, no media split, no preload -->
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/print.css">
 
-  <!-- Render-blocking external fonts, two families, all weights -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=block">
+  <!-- Render-blocking external fonts: two families, every weight, display=block -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@100;200;300;400;500;600;700;800&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=block">
 
   <!-- Render-blocking sync scripts in <head> -->
   <script src="js/jquery-stub.js"></script>
   <script src="js/heavy-init.js"></script>
   <script src="js/analytics.js"></script>
-
-  <!-- No viewport meta — mobile renders desktop layout zoomed out -->
-  <!-- No description meta — bad SEO -->
 </head>
 <body>
+
   <header class="site-header">
     <nav class="nav">
-      <a href="#" class="logo">Burak Teke</a>
+      <a href="#" class="logo"><span class="logo-mark">BT</span> Burak Teke</a>
       <ul class="nav-links">
-        <li><a href="#about">About</a></li>
         <li><a href="#work">Work</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact" class="nav-cta">Get in touch</a></li>
       </ul>
     </nav>
   </header>
 
   <section class="hero">
-    <!-- 2400x1600 PNG, no width/height attrs, no lazy loading, no srcset, eager LCP -->
-    <img src="assets/hero.png" class="hero-image" alt="">
-    <div class="hero-overlay">
-      <h1 class="hero-title">Software engineer building agentic systems.</h1>
+    <img src="assets/hero.png" class="hero-bg" alt="">
+    <div class="hero-content">
+      <p class="hero-kicker">SOFTWARE ENGINEER · AI SYSTEMS</p>
+      <h1 class="hero-title">I build agentic systems<br>that ship real work.</h1>
       <p class="hero-sub">
-        I design and ship LLM-powered products. Currently exploring autonomous
-        agents that plan, execute, and self-correct against measurable rubrics.
+        LLM-powered products from prototype to production — autonomous agents
+        that plan, execute, and self-correct against measurable rubrics.
       </p>
-      <a href="#work" class="cta">See work</a>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary">Selected work</a>
+        <a href="#contact" class="btn btn-ghost">Contact</a>
+      </div>
     </div>
   </section>
 
-  <section id="about" class="section">
-    <h2 class="section-title">About</h2>
-    <p>
-      I've spent the last decade shipping production software across fintech,
-      developer tools, and AI infrastructure. My current focus is reliable
-      multi-agent orchestration: how to give an LLM enough structure to make
-      progress on real work while keeping a human in the loop where it matters.
-    </p>
-    <p>
-      I care about latency, observability, and making the boring parts of
-      software boring on purpose. Comfortable across the stack but happiest at
-      the API design and infrastructure layer.
-    </p>
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-value">10+</div>
+      <div class="stat-label">years shipping production software</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">40+</div>
+      <div class="stat-label">services designed &amp; operated</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">3</div>
+      <div class="stat-label">domains: fintech, devtools, AI infra</div>
+    </div>
   </section>
 
   <section id="work" class="section">
-    <h2 class="section-title">Selected Work</h2>
-
-    <div class="card">
-      <!-- Another huge unoptimized PNG -->
-      <img src="assets/proj-1.png" class="card-img" alt="">
-      <div class="card-body">
-        <h3>Managed Kanban</h3>
-        <p>Autonomous agents that pull tickets from a board, run their own
-        tools in a managed sandbox, self-grade, and report scores. Built on
-        Anthropic Managed Agents.</p>
-      </div>
+    <div class="section-head">
+      <h2 class="section-title">Selected Work</h2>
+      <p class="section-sub">A few things I've designed, built, and operated.</p>
     </div>
 
-    <div class="card">
-      <img src="assets/proj-2.png" class="card-img" alt="">
-      <div class="card-body">
-        <h3>Latency Lab</h3>
-        <p>P95 latency observability for SQL-heavy backends. Identifies the
-        query that's stealing the budget without sampling overhead.</p>
-      </div>
-    </div>
+    <div class="work-grid">
+      <article class="card">
+        <img src="assets/proj-1.png" class="card-img" alt="Managed Kanban artwork">
+        <div class="card-body">
+          <div class="card-tags"><span>Agents</span><span>Python</span><span>React</span></div>
+          <h3>Managed Kanban</h3>
+          <p>Autonomous agents pull tickets from a board, run their own tools in
+          a managed sandbox, self-grade, and report scores back to the card.
+          Built on Anthropic Managed Agents.</p>
+        </div>
+      </article>
 
-    <div class="card">
-      <img src="assets/proj-3.png" class="card-img" alt="">
-      <div class="card-body">
-        <h3>Schema Migrator</h3>
-        <p>Zero-downtime Postgres schema migrations with safe rollback paths
-        derived from the DDL graph.</p>
+      <article class="card">
+        <img src="assets/proj-2.png" class="card-img" alt="Latency Lab artwork">
+        <div class="card-body">
+          <div class="card-tags"><span>Observability</span><span>Postgres</span></div>
+          <h3>Latency Lab</h3>
+          <p>P95 latency observability for SQL-heavy backends. Pinpoints the
+          query stealing your budget — without sampling overhead.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="assets/proj-3.png" class="card-img" alt="Schema Migrator artwork">
+        <div class="card-body">
+          <div class="card-tags"><span>Infra</span><span>DDL</span></div>
+          <h3>Schema Migrator</h3>
+          <p>Zero-downtime Postgres schema migrations with rollback paths
+          derived automatically from the DDL graph.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about" class="section section-alt">
+    <div class="about-grid">
+      <div>
+        <h2 class="section-title">About</h2>
+        <p>
+          I've spent the last decade shipping production software across
+          fintech, developer tools, and AI infrastructure. My current focus is
+          reliable multi-agent orchestration: giving an LLM enough structure to
+          make real progress while keeping a human in the loop where it matters.
+        </p>
+        <p>
+          I care about latency, observability, and making the boring parts of
+          software boring on purpose. Comfortable across the stack; happiest at
+          the API design and infrastructure layer.
+        </p>
+      </div>
+      <div class="skills">
+        <h3 class="skills-title">Toolbox</h3>
+        <div class="chips">
+          <span>Python</span><span>TypeScript</span><span>FastAPI</span>
+          <span>React</span><span>Postgres</span><span>Kubernetes</span>
+          <span>Anthropic API</span><span>LLM evals</span><span>SRE</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="section">
-    <h2 class="section-title">Contact</h2>
-    <p>burak@example.com — <a href="https://github.com/tekeburak">github.com/tekeburak</a></p>
+  <section id="contact" class="contact">
+    <h2 class="contact-title">Let's build something.</h2>
+    <p class="contact-sub">Open to consulting on agentic systems and AI infrastructure.</p>
+    <a href="mailto:burak@example.com" class="btn btn-primary btn-lg">burak@example.com</a>
+    <p class="contact-links">
+      <a href="https://github.com/tekeburak">GitHub</a> ·
+      <a href="#">LinkedIn</a> ·
+      <a href="#">X</a>
+    </p>
   </section>
 
   <footer class="site-footer">
-    <p>&copy; 2026 Burak Teke</p>
+    <p>&copy; 2026 Burak Teke. Built by hand, no framework.</p>
   </footer>
 
-  <!-- More sync scripts at end -->
+  <!-- More synchronous scripts at the end -->
   <script src="js/scroll.js"></script>
   <script src="js/lightbox.js"></script>
   <script src="js/contact-form.js"></script>
